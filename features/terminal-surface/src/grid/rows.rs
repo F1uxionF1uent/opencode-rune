@@ -578,5 +578,13 @@ pub(super) fn cell_fg_color(cell: &RenderedCell) -> Color {
 
 fn is_grid_safe_monospaced(single: Option<char>) -> bool {
     let Some(ch) = single else { return false };
-    ch.is_ascii_graphic() || ch == ' ' || ('\u{00A0}'..='\u{024F}').contains(&ch)
+    ch.is_ascii_graphic()
+        || ch == ' '
+        || ('\u{00A0}'..='\u{024F}').contains(&ch)
+        // Persian/Arabic script: keep these in the shaped line so letters join and RTL order holds.
+        || ('\u{0600}'..='\u{06FF}').contains(&ch)
+        || ('\u{0750}'..='\u{077F}').contains(&ch)
+        || ('\u{08A0}'..='\u{08FF}').contains(&ch)
+        || ('\u{FB50}'..='\u{FDFF}').contains(&ch)
+        || ('\u{FE70}'..='\u{FEFF}').contains(&ch)
 }
